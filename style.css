@@ -1,0 +1,67 @@
+body{
+font-family: Arial, sans-serif;
+background: #697c8a;
+}
+
+h1{
+color: #333;
+}
+
+table{
+background: white;
+padding: 15px;
+border-radius: 10px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+td{
+padding: 8px;
+}
+
+input{
+padding: 6px;
+border-radius: 5px;
+border: 1px solid #ccc;
+width: 180px;
+}
+
+input:focus{
+outline: none;
+border: 1px solid 7977f2;
+}
+
+button{
+padding: 7px 15px;
+border: none;
+border-radius: 6px;
+background: #000000;
+color: white;
+cursor: pointer;
+}
+
+button:hover{
+background: 7977f2;
+}
+
+#output{
+margin-top: 20px;
+width: 300px;
+background: rgb(255, 255, 255);
+padding: 15px;
+border-radius: 10px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+hr{
+width: 60%;
+}
+
+.Lulus{
+color: green;
+font-weight: bold;
+}
+
+.Tidak Lulus{
+color: red;
+font-weight: bold;
+}

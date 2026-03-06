@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Input Data Siswa</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+    <body>
+        <center>
+        <h1>Input Data Siswa</h1>
+        <hr>
+
+        <table>
+        <tr>
+            <td>Nama :</td>
+            <td><input type="text" id="name" placeholder="Masukan Nama Siswa"></td>
+        </tr>
+
+        <tr>
+             <td>Rombel :</td>
+             <td><input type="text" id="kelas" placeholder="Masukan Rombel"></td>
+        </tr>
+
+        <tr>
+             <td>Nilai :</td>
+             <td><input type="text" id="nilai" placeholder="Masukan Nilai"></td>
+        </tr>
+        </table>
+
+        <br>
+        <button onclick="tambahData()">Simpan</button><hr>
+
+        <h2>Daftar Siswa</h2>
+        <div id="output"></div>
+
+        </center>
+
+        <script>
+
+            let dataSiswa = [];
+
+function tambahData(){
+
+    let name = document.getElementById("name").value;
+    let rombel = document.getElementById("kelas").value;
+    let nilai = parseInt(document.getElementById("nilai").value);
+
+    if(name && rombel && !isNaN(nilai)){
+
+    let status = (nilai >= 70) ? "Lulus" : "Tidak Lulus";
+
+    let grade;
+
+    if (nilai >= 85){
+        grade = "A";
+    }
+    else if (nilai >= 70){
+        grade = "B";
+    }
+    else if (nilai >= 55){
+        grade = "C";
+    }
+    else{
+        grade = "D";
+    }
+
+    dataSiswa.push({
+    nama: name,
+    rombel: rombel,
+    nilai: nilai,
+    grade: grade,
+    status: status
+    });
+
+    tampilData();
+
+    document.getElementById("name").value = "";
+    document.getElementById("kelas").value = "";
+    document.getElementById("nilai").value = "";
+    }
+}
+
+function tampilData(){
+
+    let output = "<table border='1' cellpadding='8'>";
+    output += "<tr><th>Nama</th><th>Rombel</th><th>Nilai</th><th>Grade</th><th>Status</th></tr>";
+
+    for(let i = 0; i < dataSiswa.length; i++){
+        output += "<tr>";
+        output += "<td>" + dataSiswa[i].nama + "</td>";
+        output += "<td>" + dataSiswa[i].rombel + "</td>";
+        output += "<td>" + dataSiswa[i].nilai + "</td>";
+        output += "<td>" + dataSiswa[i].grade + "</td>";
+        output += "<td>" + dataSiswa[i].status + "</td>";
+        output += "</tr>";
+    }
+
+    output += "</table>";
+
+    document.getElementById("output").innerHTML = output;
+}
+
+
+        </script>
+
+    </body>
+</html>
